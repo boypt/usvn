@@ -390,6 +390,11 @@ form.usvn_form {
 	width: 260px;
 }
 
+#profile input[type="checkbox"] {
+	width: auto;
+	vertical-align: middle;
+}
+
 /* @end */
 
 /* @group Administration */
