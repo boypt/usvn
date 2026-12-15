@@ -15,17 +15,17 @@
 		<?php
 			if ($this->action == 'new' || $this->action == 'create')
 			{
-				echo '<label for="creategroup">' . $this->formCheckbox('creategroup', 1,  array('checked' => true)) . ' ' . T_('Create group for project:') . '</label><br />';
-				echo '<label for="addmetogroup">' . $this->formCheckbox('addmetogroup', 1,  array('checked' => true)) . ' ' . T_('Add me to project group:') . '</label><br />';
-				echo '<label for="admin">' . $this->formCheckbox('admin', 1,  array('checked' => true)) . ' ' . T_('Add me as admin of the project:') . '</label><br />';
-				echo '<label for="createsvndir">' . $this->formCheckbox('createsvndir', 1,  array('checked' => true)) . ' ' . T_('Create SVN standard directories (/trunk, /branches and /tags):') . '</label><br />';
+				echo '<label for="creategroup">' . T_('Create group for project:') . ' ' . $this->formCheckbox('creategroup', 1,  array('checked' => true)) . '</label><br />';
+				echo '<label for="addmetogroup">' . T_('Add me to project group:') . ' ' . $this->formCheckbox('addmetogroup', 1,  array('checked' => true)) . '</label><br />';
+				echo '<label for="admin">' . T_('Add me as admin of the project:') . ' ' . $this->formCheckbox('admin', 1,  array('checked' => true)) . '</label><br />';
+				echo '<label for="createsvndir">' . T_('Create SVN standard directories (/trunk, /branches and /tags):') . ' ' . $this->formCheckbox('createsvndir', 1,  array('checked' => true)) . '</label><br />';
 			}
 			else if ($this->action == 'edit')
 			{
 				if ($this->AdminProject != 1)
-					echo '<label><input type="checkbox" name="admin" value="admin"> ' . T_('Add me as admin of the project:') . '</label><br />';
+					echo '<label>' . T_('Add me as admin of the project:') . ' <input type="checkbox" name="admin" value="admin"></label><br />';
 				else
-					echo '<label><input type="checkbox" name="admin" value="admin" checked> ' . T_('Add me as admin of the project:') . '</label><br />';
+					echo '<label>' . T_('Add me as admin of the project:') . ' <input type="checkbox" name="admin" value="admin" checked></label><br />';
 			}
 		?>
 		<?php if (isset($this->group)) echo $this->formHidden('groups_id', $this->group->id); ?>

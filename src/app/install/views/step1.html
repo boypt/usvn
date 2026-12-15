@@ -90,7 +90,7 @@ else
 	<form name="forceForm" action="?step=1&force" method="post">
 		<div>
 			<p>You can force installation but it's problably not a good idea.</p>
-			<label><input type="checkbox" onclick="document.forceForm.ok.disabled = !document.forceForm.forceCheck.checked;" name="forceCheck"> I'm sure:</label>
+			<label>I'm sure: <input type="checkbox" onclick="document.forceForm.ok.disabled = !document.forceForm.forceCheck.checked;" name="forceCheck"></label>
 			<br />
 			<br />
 			<input type="submit" value="<?php echo T_("Force installation"); ?>" name="ok" />

@@ -36,8 +36,8 @@
           <a href="<?php echo $this->url(array('project' => $this->project->name, 'action' => 'commit', 'commit' => $this->revision), 'commit'); ?>"><?php echo T_('View the full commit.'); ?></a>
       </td>
       <td align="left">
-        <label><input onChange="document.revisions.submit();" type="checkbox" name="color" style="vertical-align: middle;" <?php echo ($this->color_view ? 'checked' : ''); ?> /> <?php echo T_('Color view'); ?></label><br />
-        <label><input onChange="document.revisions.submit();" type="checkbox" name="diff" style="vertical-align: middle;" <?php echo ($this->diff_view ? 'checked' : ''); ?> /> <?php echo T_('Diff view'); ?></label>
+        <label><?php echo T_('Color view'); ?> <input onChange="document.revisions.submit();" type="checkbox" name="color" style="vertical-align: middle;" <?php echo ($this->color_view ? 'checked' : ''); ?> /></label><br />
+        <label><?php echo T_('Diff view'); ?> <input onChange="document.revisions.submit();" type="checkbox" name="diff" style="vertical-align: middle;" <?php echo ($this->diff_view ? 'checked' : ''); ?> /></label>
         <br />
         <label for="encoding"><?php echo T_('Encoding:'); ?></label>
         <select name="encoding" id="encoding" onChange="document.revisions.submit();">

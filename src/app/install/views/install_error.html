@@ -6,7 +6,7 @@
 </div>
 <form name="forceForm" action="?step=1&force=1" method="post">
 	<div>
-		<label><input type="checkbox" onclick="document.forceForm.ok.disabled = !document.forceForm.forceCheck.checked;" name="forceCheck"> I'm sure:</label>
+		<label>I'm sure: <input type="checkbox" onclick="document.forceForm.ok.disabled = !document.forceForm.forceCheck.checked;" name="forceCheck"></label>
 		<br />
 		<br />
 		<input type="submit" value="<?php echo T_("Force installation"); ?>" name="ok" />
