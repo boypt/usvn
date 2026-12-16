@@ -45,6 +45,16 @@ class GroupController extends USVN_Controller
 			//throw new USVN_Exception();
 			$this->view->message = T_("Access denied.");
 			$this->render('error');
+		} else {
+			if (strlen($group->name) > 12) {
+				$shortName = substr($group->name, 0, 12) . '..';
+			} else {
+				$shortName = $group->name;
+			}
+			$this->view->submenu = array(
+				array('label' => $shortName),
+				array('label' => 'Index', 'url' => array('action' => '', 'group' => $group->name), 'route' => 'group')
+			);
 		}
 	}
 
