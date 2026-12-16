@@ -24,19 +24,25 @@
 <div id="usvn_index_groups" class="usvn_index_box">
 	<h3><?php echo T_("Your groups"); ?>:</h3>
 <?php if (count($this->groups)): ?>
-	<ul class="grid_list">
+	<table class="sortable" id="usvn_index_groups_table">
+		<thead>
+			<tr>
+				<th class="sorttable_nosort" width="36px">&nbsp;</th>
+				<th><?php echo T_('Name'); ?></th>
+				<th><?php echo T_('Description'); ?></th>
+			</tr>
+		</thead>
+		<tbody>
 	<?php foreach ($this->groups as $group): ?>
-		<li>
-			<a href="<?php echo $this->url(array('group' => $group->name), 'group'); ?>">
-				<div class="grid_img">
-					<?php echo $this->img('group48.png'); ?>
-				</div>
-				<div><?php echo $group->name; ?></div>
-				<?php if (strlen(trim($group->description))) : ?><div><small style="color: #666;"><?php echo h_($group->description); ?></small></div><?php endif; ?>
-			</a>
-		</li>
+			<tr>
+				<td class="align-center"><?php echo $this->img('group24.png'); ?></td>
+				<td><a href="<?php echo h_($this->url(array('group' => $group->name), 'group')); ?>"><?php echo h_($group->name); ?></a></td>
+				<td><?php echo h_($group->description); ?></td>
+			</tr>
 	<?php endforeach; ?>
-	</ul>
+		</tbody>
+	</table>
+	<br />
 <?php else: ?>
 	<p><?php echo T_("You are not assign to a group."); ?></p>
 <?php endif; ?>

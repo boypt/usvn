@@ -356,12 +356,11 @@ td.comment {
 	margin-bottom: 20px;
 }
 
-#usvn_index_projects ul, #usvn_index_groups ul {
+#usvn_index_projects ul {
 	padding-left: 20px;
 }
 
-#usvn_index_projects li a div:last-child,
-#usvn_index_groups li a div:last-child {
+#usvn_index_projects li a div:last-child {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
