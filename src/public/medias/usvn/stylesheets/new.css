@@ -324,6 +324,32 @@ table.usvn_table tbody tr:hover, table.sortable tbody tr:hover {
 	vertical-align: top;
 }
 
+/* Checkbox options: description column | aligned switch column */
+table.usvn_checkbox_table {
+	border-collapse: collapse;
+	margin: 4px 0 8px;
+}
+
+table.usvn_checkbox_table td {
+	padding: 3px 8px 3px 0;
+	vertical-align: middle;
+}
+
+table.usvn_checkbox_table td.usvn_checkbox_switch {
+	text-align: center;
+	padding-right: 0;
+	width: 30px;
+}
+
+table.usvn_checkbox_table input[type="checkbox"] {
+	vertical-align: middle;
+	margin: 0;
+}
+
+#profile table.usvn_checkbox_table input[type="checkbox"] {
+	margin: 0;
+}
+
 .align-center {
 	text-align: center;
 }

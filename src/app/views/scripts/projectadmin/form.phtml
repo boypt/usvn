@@ -12,22 +12,33 @@
 			<?php echo $this->formTextarea('projects_description',$this->project->description, array('rows' => 8, 'cols' => 35)); ?>
 		</label>
 		<br />
-		<?php
-			if ($this->action == 'new' || $this->action == 'create')
-			{
-				echo '<label for="creategroup">' . T_('Create group for project:') . ' ' . $this->formCheckbox('creategroup', 1,  array('checked' => true)) . '</label><br />';
-				echo '<label for="addmetogroup">' . T_('Add me to project group:') . ' ' . $this->formCheckbox('addmetogroup', 1,  array('checked' => true)) . '</label><br />';
-				echo '<label for="admin">' . T_('Add me as admin of the project:') . ' ' . $this->formCheckbox('admin', 1,  array('checked' => true)) . '</label><br />';
-				echo '<label for="createsvndir">' . T_('Create SVN standard directories (/trunk, /branches and /tags):') . ' ' . $this->formCheckbox('createsvndir', 1,  array('checked' => true)) . '</label><br />';
-			}
-			else if ($this->action == 'edit')
-			{
-				if ($this->AdminProject != 1)
-					echo '<label>' . T_('Add me as admin of the project:') . ' <input type="checkbox" name="admin" value="admin"></label><br />';
-				else
-					echo '<label>' . T_('Add me as admin of the project:') . ' <input type="checkbox" name="admin" value="admin" checked></label><br />';
-			}
-		?>
+		<?php if ($this->action == 'new' || $this->action == 'create'): ?>
+		<table class="usvn_checkbox_table">
+			<tr>
+				<td><label for="creategroup"><?php echo T_('Create group for project:'); ?></label></td>
+				<td class="usvn_checkbox_switch"><?php echo $this->formCheckbox('creategroup', 1, array('checked' => true)); ?></td>
+			</tr>
+			<tr>
+				<td><label for="addmetogroup"><?php echo T_('Add me to project group:'); ?></label></td>
+				<td class="usvn_checkbox_switch"><?php echo $this->formCheckbox('addmetogroup', 1, array('checked' => true)); ?></td>
+			</tr>
+			<tr>
+				<td><label for="admin"><?php echo T_('Add me as admin of the project:'); ?></label></td>
+				<td class="usvn_checkbox_switch"><?php echo $this->formCheckbox('admin', 1, array('checked' => true)); ?></td>
+			</tr>
+			<tr>
+				<td><label for="createsvndir"><?php echo T_('Create SVN standard directories (/trunk, /branches and /tags):'); ?></label></td>
+				<td class="usvn_checkbox_switch"><?php echo $this->formCheckbox('createsvndir', 1, array('checked' => true)); ?></td>
+			</tr>
+		</table>
+		<?php elseif ($this->action == 'edit'): ?>
+		<table class="usvn_checkbox_table">
+			<tr>
+				<td><label for="admin"><?php echo T_('Add me as admin of the project:'); ?></label></td>
+				<td class="usvn_checkbox_switch"><input type="checkbox" name="admin" id="admin" value="admin"<?php echo ($this->AdminProject != 1 ? '' : ' checked'); ?> /></td>
+			</tr>
+		</table>
+		<?php endif; ?>
 		<?php if (isset($this->group)) echo $this->formHidden('groups_id', $this->group->id); ?>
 		<?php echo $this->formSubmit('submit', T_("Submit"), array("onclick" => 'return checkName();')); ?>
 		<br />
