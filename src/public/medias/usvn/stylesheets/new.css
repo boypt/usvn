@@ -356,18 +356,6 @@ td.comment {
 	margin-bottom: 20px;
 }
 
-#usvn_index_projects ul {
-	padding-left: 20px;
-}
-
-#usvn_index_projects li a div:last-child {
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-
-
-
 /* @end */
 
 /* @group Profile */
@@ -501,35 +489,6 @@ ul#usvn_admin_section {
 }
 
 /* @end */
-
-/* @group Grid */
-ul.grid_list {
-	list-style-type: none;
-}
-
-ul.grid_list li {
-	min-width: 100px;
-	padding: 2px;
-	margin: 2px;
-	text-align: center;
-	float: left;
-	list-style-type: none;
-}
-
-ul.grid_list li a {
-	height: 100px;
-	display: block;
-	color: #0D62B9;
-}
-
-ul.grid_list li a:hover {
-	color: #1074FE;
-	background-color: #E9F5FE;
-}
-
-.grid_img {
-	height: 64px;
-}
 
 #sorttable_sortfwdind img {
 	margin-left: 5px;
